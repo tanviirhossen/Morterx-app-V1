@@ -1,4 +1,8 @@
+import useTheme from "../hooks/useTheme";
+
 export default function About() {
+  const { isDarkTheme, toggleTheme } = useTheme();
+
   const scrollToSection = (event, id) => {
     event.preventDefault();
     const el = document.getElementById(id);
@@ -27,8 +31,13 @@ export default function About() {
               <a href="/">Back to Home</a>
             </span>
           </div>
-          <button id="bulbBtn" type="button">
-            <i className="fa-solid fa-lightbulb"></i>
+          <button
+            id="bulbBtn"
+            type="button"
+            className={isDarkTheme ? "on" : ""}
+            onClick={toggleTheme}
+          >
+            <i className="fas fa-lightbulb"></i>
           </button>
         </div>
       </nav>

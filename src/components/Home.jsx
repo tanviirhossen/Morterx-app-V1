@@ -1,4 +1,8 @@
+import useTheme from "../hooks/useTheme";
+
 export default function Home() {
+  const { isDarkTheme, toggleTheme } = useTheme();
+
   return (
     <>
       <header>
@@ -34,8 +38,13 @@ export default function Home() {
                 </a>
               </span>
             </div>
-            <button id="bulbBtn">
-              <i className="fa-solid fa-lightbulb"></i>
+            <button
+              id="bulbBtn"
+              type="button"
+              className={isDarkTheme ? "on" : ""}
+              onClick={toggleTheme}
+            >
+              <i className="fas fa-lightbulb"></i>
             </button>
           </div>
         </nav>

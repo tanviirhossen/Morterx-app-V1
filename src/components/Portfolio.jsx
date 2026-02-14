@@ -1,4 +1,8 @@
+import useTheme from "../hooks/useTheme";
+
 export default function Portfolio() {
+  const { isDarkTheme, toggleTheme } = useTheme();
+
   return (
     <>
       {/* NAV Section */}
@@ -24,8 +28,13 @@ export default function Portfolio() {
                 </a>
                </span>
             </div>
-                        <button id="bulbBtn">
-                    <i className="fa-solid fa-lightbulb"></i>
+                        <button
+                    id="bulbBtn"
+                    type="button"
+                    className={isDarkTheme ? "on" : ""}
+                    onClick={toggleTheme}
+            >
+                    <i className="fas fa-lightbulb"></i>
             </button>
         </div>
     </nav>
