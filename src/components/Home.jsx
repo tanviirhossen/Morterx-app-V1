@@ -2,6 +2,10 @@ import useTheme from "../hooks/useTheme";
 
 export default function Home() {
   const { isDarkTheme, toggleTheme } = useTheme();
+  const handleBackToTop = (event) => {
+    event.preventDefault();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
     <>
@@ -407,7 +411,7 @@ export default function Home() {
           </a>
         </div>
         <div className="back-btn">
-          <a href="/">
+          <a href="#" onClick={handleBackToTop}>
             <svg fill="none" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 16 16">
               <path
                 fillRule="evenodd"
